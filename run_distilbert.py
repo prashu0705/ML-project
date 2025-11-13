@@ -21,7 +21,8 @@ df['text'] = df['title'].fillna('') + ' ' + df['location'] + ' ' + df['departmen
 
 # DistilBERT
 print("\n--- DistilBERT ---")
-df_sample = df.sample(n=1000, random_state=42)
+df_sample = df.sample(n=100, random_state=42)
+print(f"Training DistilBERT on a sample of {len(df_sample)} rows.")
 X_train_bert, X_test_bert, y_train_bert, y_test_bert = train_test_split(df_sample['text'], df_sample['fraudulent'], test_size=0.2, random_state=42, stratify=df_sample['fraudulent'])
 
 tokenizer_bert = DistilBertTokenizer.from_pretrained('distilbert-base-uncased')
